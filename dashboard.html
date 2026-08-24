@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard — DataMakola</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a href="index.html" class="brand">
+        <span class="brand-mark">DM</span>
+        <span class="brand-name">DataMakola</span>
+      </a>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="bundles.html">Bundles</a></li>
+          <li><a href="dashboard.html" class="active">Dashboard</a></li>
+          <li><a href="agents.html">Become an Agent</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="btn-ghost">Login</a>
+        <a href="signup.html" class="btn-solid">Sign Up</a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- DASHBOARD -->
+
+  <main class="dashboard-container">
+
+  <!-- WELCOME -->
+  <section class="dashboard-welcome">
+    <div>
+      <span class="eyebrow">CUSTOMER DASHBOARD</span>
+
+      <h1>
+        Welcome back, 
+        <span id="customer-name">Customer</span> 👋
+      </h1>
+
+      <p>
+        Manage your DataMakola account, deposits and transaction activity.
+      </p>
+    </div>
+
+    <a href="bundles.html" class="btn-solid">
+      <i class="fa-solid fa-database"></i>
+      View Bundles
+    </a>
+  </section>
+
+
+  <!-- ACCOUNT SUMMARY -->
+  <section class="dashboard-stats">
+
+    <div class="dashboard-stat">
+
+      <div class="dashboard-stat-icon">
+        <i class="fa-solid fa-wallet"></i>
+      </div>
+
+      <div>
+        <span>Account Balance</span>
+        <strong id="account-balance">GH₵ 50.00</strong>
+      </div>
+
+    </div>
+
+
+    <div class="dashboard-stat">
+
+      <div class="dashboard-stat-icon">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+
+      <div>
+        <span>Total Orders</span>
+        <strong id="total-orders">12</strong>
+      </div>
+
+    </div>
+
+
+    <div class="dashboard-stat">
+
+      <div class="dashboard-stat-icon">
+        <i class="fa-solid fa-database"></i>
+      </div>
+
+      <div>
+        <span>Data Purchased</span>
+        <strong id="data-purchased">25GB</strong>
+      </div>
+
+    </div>
+
+
+    <div class="dashboard-stat">
+
+      <div class="dashboard-stat-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <div>
+        <span>Successful Orders</span>
+        <strong id="successful-orders">10</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN GRID -->
+  <section class="dashboard-grid">
+
+
+    <!-- DEPOSIT -->
+    <div class="dashboard-panel deposit-panel">
+
+      <div class="panel-heading">
+
+        <div>
+          <h2>Deposit Funds</h2>
+
+          <p>
+            Add money to your DataMakola wallet.
+          </p>
+        </div>
+
+        <i class="fa-solid fa-money-bill-transfer"></i>
+
+      </div>
+
+
+      <form id="deposit-form">
+
+        <label for="deposit-amount">
+          Deposit Amount
+        </label>
+
+        <input
+          type="number"
+          id="deposit-amount"
+          placeholder="Enter amount e.g. 50"
+          min="1"
+          required
+        >
+
+
+        <label for="payment-method">
+          Payment Method
+        </label>
+
+        <select id="payment-method" required>
+
+          <option value="">
+            Select payment method
+          </option>
+
+          <option value="momo">
+            Mobile Money
+          </option>
+
+        </select>
+
+
+        <label for="momo-number">
+          Mobile Money Number
+        </label>
+
+        <input
+          type="tel"
+          id="momo-number"
+          placeholder="024 XXX XXXX"
+          maxlength="10"
+          required
+        >
+
+
+        <button type="submit" class="btn-solid full">
+
+          <i class="fa-solid fa-plus"></i>
+
+          Deposit Funds
+
+        </button>
+
+      </form>
+
+
+      <p
+        id="deposit-message"
+        class="dashboard-message">
+      </p>
+
+
+      <div class="deposit-note">
+
+        <i class="fa-solid fa-circle-info"></i>
+
+        <span>
+          Payment processing will be connected to the DataMakola
+          backend in the future.
+        </span>
+
+      </div>
+
+    </div>
+
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="dashboard-panel">
+
+      <div class="panel-heading">
+
+        <div>
+          <h2>Account Information</h2>
+
+          <p>
+            Your DataMakola account details.
+          </p>
+        </div>
+
+        <i class="fa-solid fa-user"></i>
+
+      </div>
+
+
+      <div class="account-details">
+
+        <div class="account-detail">
+
+          <span>Full Name</span>
+
+          <strong id="profile-name">
+            Customer
+          </strong>
+
+        </div>
+
+
+        <div class="account-detail">
+
+          <span>Email Address</span>
+
+          <strong id="profile-email">
+            customer@example.com
+          </strong>
+
+        </div>
+
+
+        <div class="account-detail">
+
+          <span>Phone Number</span>
+
+          <strong id="profile-phone">
+            024 XXX XXXX
+          </strong>
+
+        </div>
+
+
+        <div class="account-detail">
+
+          <span>Account Type</span>
+
+          <strong>
+            Customer
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRANSACTION OVERVIEW -->
+  <section class="transaction-overview">
+
+    <div class="dashboard-panel">
+
+      <div class="panel-heading">
+
+        <div>
+
+          <h2>Transaction Overview</h2>
+
+          <p>
+            Summary of your recent account activity.
+          </p>
+
+        </div>
+
+        <i class="fa-solid fa-chart-simple"></i>
+
+      </div>
+
+
+      <div class="transaction-summary">
+
+        <div class="summary-item">
+
+          <span>Total Transactions</span>
+
+          <strong id="transaction-count">
+            15
+          </strong>
+
+        </div>
+
+
+        <div class="summary-item success">
+
+          <span>Successful</span>
+
+          <strong id="successful-count">
+            12
+          </strong>
+
+        </div>
+
+
+        <div class="summary-item pending">
+
+          <span>Pending</span>
+
+          <strong id="pending-count">
+            2
+          </strong>
+
+        </div>
+
+
+        <div class="summary-item failed">
+
+          <span>Failed</span>
+
+          <strong id="failed-count">
+            1
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- RECENT TRANSACTIONS -->
+  <section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+      <div>
+
+        <h2>Recent Transactions</h2>
+
+        <p>
+          Your latest account activity.
+        </p>
+
+      </div>
+
+      <i class="fa-solid fa-clock-rotate-left"></i>
+
+    </div>
+
+
+    <div class="transaction-list">
+
+
+      <div class="transaction">
+
+        <div class="transaction-icon">
+
+          <i class="fa-solid fa-database"></i>
+
+        </div>
+
+
+        <div class="transaction-details">
+
+          <strong>MTN 5GB</strong>
+
+          <span>
+            20 Aug 2026
+          </span>
+
+        </div>
+
+
+        <div class="transaction-amount">
+          - GH₵20.00
+        </div>
+
+
+        <div class="transaction-status successful">
+          Successful
+        </div>
+
+      </div>
+
+
+      <div class="transaction">
+
+        <div class="transaction-icon">
+
+          <i class="fa-solid fa-database"></i>
+
+        </div>
+
+
+        <div class="transaction-details">
+
+          <strong>Telecel 2GB</strong>
+
+          <span>
+            19 Aug 2026
+          </span>
+
+        </div>
+
+
+        <div class="transaction-amount">
+          - GH₵10.00
+        </div>
+
+
+        <div class="transaction-status successful">
+          Successful
+        </div>
+
+      </div>
+
+
+      <div class="transaction">
+
+        <div class="transaction-icon">
+
+          <i class="fa-solid fa-wallet"></i>
+
+        </div>
+
+
+        <div class="transaction-details">
+
+          <strong>Account Deposit</strong>
+
+          <span>
+            18 Aug 2026
+          </span>
+
+        </div>
+
+
+        <div class="transaction-amount deposit">
+          + GH₵50.00
+        </div>
+
+
+        <div class="transaction-status successful">
+          Successful
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+  <!-- NOTIFICATIONS -->
+  <section class="dashboard-panel">
+
+    <div class="panel-heading">
+
+      <div>
+
+        <h2>Notifications</h2>
+
+        <p>
+          Important updates from DataMakola.
+        </p>
+
+      </div>
+
+      <i class="fa-solid fa-bell"></i>
+
+    </div>
+
+
+    <div class="notification">
+
+      <i class="fa-solid fa-bullhorn"></i>
+
+      <div>
+
+        <strong>
+          DataMakola Updates
+        </strong>
+
+        <p>
+          Join our WhatsApp Channel for promotions,
+          service updates and agent information.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="notification">
+
+      <i class="fa-solid fa-circle-info"></i>
+
+      <div>
+
+        <strong>
+          Wallet Coming Soon
+        </strong>
+
+        <p>
+          Online wallet deposits will be fully connected
+          when the DataMakola backend is available.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ACCOUNT ACTIONS -->
+  <section class="dashboard-actions">
+
+    <a href="bundles.html" class="btn-solid">
+
+      <i class="fa-solid fa-database"></i>
+
+      Browse Data Bundles
+
+    </a>
+
+
+    <a href="agents.html" class="btn-ghost">
+
+      <i class="fa-solid fa-users"></i>
+
+      Become an Agent
+
+    </a>
+
+
+    <button
+      id="logout-btn"
+      class="btn-ghost">
+
+      <i class="fa-solid fa-right-from-bracket"></i>
+
+      Logout
+
+    </button>
+
+  </section>
+
+</main>
+
+          
+
+
+    
+
+  <footer class="site-footer">
+
+    <p class="copyright">
+      &copy; 2026 DataMakola. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
